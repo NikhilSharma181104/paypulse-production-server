@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayPulse™ | Enterprise Payment Operations & GitOps</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <span class="logo-icon">⚡</span>
+            <h1>PayPulse<span class="badge">POSTGRES & AI GITOPS</span></h1>
+        </div>
+        <div class="header-status">
+            <span class="status-indicator" id="api-status-dot"></span>
+            <span id="api-status-text">Connecting to Live Backend...</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Live System Hardware Telemetry Grid -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <h3>CPU Utilization</h3>
+                <div class="metric-value" id="metric-cpu">--%</div>
+                <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 0%"></div></div>
+            </div>
+            <div class="metric-card">
+                <h3>RAM Usage (Host + PG)</h3>
+                <div class="metric-value" id="metric-ram">-- MB</div>
+                <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 0%"></div></div>
+            </div>
+            <div class="metric-card">
+                <h3>Disk Capacity</h3>
+                <div class="metric-value" id="metric-disk">--%</div>
+                <div class="progress-bar"><div class="progress-fill" id="disk-bar" style="width: 0%"></div></div>
+            </div>
+            <div class="metric-card">
+                <h3>Database Engine</h3>
+                <div class="metric-value" id="metric-db">PostgreSQL 16</div>
+                <span class="subtext" id="metric-uptime">Port: 5432 (Localhost)</span>
+            </div>
+        </section>
+
+        <div class="layout-columns">
+            <!-- Payment Simulator Card -->
+            <section class="card payment-card">
+                <h2>💳 Process Transaction</h2>
+                <p class="subtitle">Real-time payment settlement with live Forex and AI Fraud Risk Scoring.</p>
+                
+                <form id="payment-form">
+                    <div class="form-group">
+                        <label for="customer_email">Customer Email</label>
+                        <input type="email" id="customer_email" required placeholder="client@company.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="amount">Amount</label>
+                            <input type="number" id="amount" step="0.01" min="1" required placeholder="100.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="currency">Currency</label>
+                            <select id="currency">
+                                <option value="INR">INR (₹ Indian Rupee)</option>
+                                <option value="USD">USD ($ US Dollar - Live FX)</option>
+                                <option value="EUR">EUR (€ Euro - Live FX)</option>
+                                <option value="GBP">GBP (£ British Pound - Live FX)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="payment_method">Payment Method</label>
+                        <select id="payment_method">
+                            <option value="credit_card">Credit Card (1.75% Gateway Fee)</option>
+                            <option value="upi">UPI Instant Transfer</option>
+                            <option value="net_banking">Net Banking Wire</option>
+                        </select>
+                    </div>
+                    <button type="submit" id="btn-submit-payment" class="btn-primary">Execute Charge</button>
+                </form>
+                <div id="payment-alert" class="alert hidden"></div>
+            </section>
+
+            <!-- 5-Persona RBAC & GitHub Authority Inspector -->
+            <section class="card rbac-card">
+                <h2>👥 RBAC & Git Authority Matrix</h2>
+                <p class="subtitle">Live security boundaries active on this Ubuntu host and GitHub Org.</p>
+                <div class="persona-selector">
+                    <button class="btn-persona active" data-user="alex">alex-senior</button>
+                    <button class="btn-persona" data-user="sam">sam-junior</button>
+                    <button class="btn-persona" data-user="rachel">rachel-qa</button>
+                    <button class="btn-persona" data-user="david">david-intern</button>
+                    <button class="btn-persona" data-user="sysadmin">sysadmin</button>
+                </div>
+                <div id="persona-details" class="persona-box"></div>
+            </section>
+        </div>
+
+        <!-- Real-Time Transaction Ledger -->
+        <section class="card ledger-card">
+            <div class="ledger-header">
+                <h2>📊 Settled Transactions (PostgreSQL 16)</h2>
+                <button id="btn-refresh-ledger" class="btn-secondary">↻ Refresh Ledger</button>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Ref ID</th>
+                            <th>Customer</th>
+                            <th>Amount</th>
+                            <th>Forex Rate</th>
+                            <th>Settlement (INR)</th>
+                            <th>AI Risk Score</th>
+                            <th>Status</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transaction-tbody">
+                        <tr><td colspan="8" class="text-center">Loading transactions from PostgreSQL...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>PayPulse™ Production Platform | Hosted on AWS EC2 Ubuntu 24.04 | Engine: PostgreSQL 16 | GitOps: GitHub Enterprise</p>
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
