@@ -1,0 +1,48 @@
+# ==============================================================================
+# PayPulse™ Enterprise Git Ignore Exclusions
+# Strict Security Rule: Zero secrets, bytecodes, or backups committed to VCS
+# ==============================================================================
+
+# Python Bytecode & Compilation Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Production Secrets & Environment Variables (CRITICAL REGULATORY SECURITY)
+configs/.env
+*.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets.json
+credentials.yaml
+
+# Runtime Server Logs
+logs/
+*.log
+/var/log/
+
+# PostgreSQL Backups & Dumps
+backups/
+*.tar.gz
+*.sql
+*.sha256
+
+# Operating System & IDE Metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
