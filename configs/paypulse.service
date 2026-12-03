@@ -1,0 +1,32 @@
+[Unit]
+Description=PayPulse Enterprise Core API Daemon (PostgreSQL & GitOps Engine)
+After=network.target postgresql.service
+Requires=postgresql.service
+Documentation=https://github.com/paypulse/paypulse-production-server
+
+[Service]
+Type=simple
+User=alex-senior
+Group=developers
+WorkingDirectory=/var/www/paypulse
+EnvironmentFile=/var/www/paypulse/configs/.env
+ExecStart=/var/www/paypulse/venv/bin/python -m uvicorn src.main:app --host 127.0.0.1 --port 8000 --workers 2
+
+# Self-Healing Fault Tolerance Policies
+Restart=always
+RestartSec=3
+KillMode=mixed
+TimeoutStopSec=15
+
+# Enterprise Standard Stream Logging
+StandardOutput=append:/var/log/paypulse/app.log
+StandardError=append:/var/log/paypulse/error.log
+
+# Linux Kernel Sandboxing & Privilege Demotion
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=read-only
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
