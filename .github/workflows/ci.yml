@@ -74,7 +74,7 @@ jobs:
 
       - name: Install Application Dependencies
         run: |
-          pip install fastapi uvicorn pydantic pydantic[email] psutil requests psycopg2-binary pytest httpx python-dotenv
+          pip install fastapi==0.115.12 uvicorn pydantic pydantic[email] psutil requests psycopg2-binary pytest httpx python-dotenv
 
       - name: Create Test Environment Configuration
         run: |
