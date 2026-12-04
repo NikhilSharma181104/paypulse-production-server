@@ -1,0 +1,32 @@
+name: PayPulse Continuous Deployment to AWS EC2
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy-to-ec2:
+    name: Zero-Downtime EC2 Release Dispatch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Execute Remote Automated Deployment via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: "alex-senior"
+          key: ${{ secrets.EC2_SSH_KEY }}
+          port: 22
+          script: |
+            echo "[CD] Initiating production pull on AWS EC2..."
+            cd /var/www/paypulse
+            git fetch origin main
+            git reset --hard origin/main
+            
+            echo "[CD] Invoking zero-downtime deployment script..."
+            /bin/bash /var/www/paypulse/scripts/deploy.sh
+            
+            echo "[PASS] [CD] PayPulse successfully deployed and serving live traffic!"
