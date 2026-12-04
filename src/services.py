@@ -48,7 +48,7 @@ def evaluate_fraud_risk(email: str, amount_inr: float, payment_method: str) -> T
     disposable_domains = {"tempmail.com", "throwaway.email", "guerrillamail.com", "mailinator.com", "10minutemail.com"}
     email_domain = email.split("@")[-1].lower() if "@" in email else ""
     if email_domain in disposable_domains:
-        score += 60
+        score += 65
 
     # Heuristic 2: Transaction Magnitude Anomaly
     if amount_inr > 200000:
