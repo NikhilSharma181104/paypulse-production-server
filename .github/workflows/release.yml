@@ -1,0 +1,23 @@
+name: Publish GitHub Release Artifacts
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+jobs:
+  publish-release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Create Official GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
