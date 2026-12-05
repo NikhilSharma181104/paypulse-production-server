@@ -3,57 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PayPulse™ | Enterprise Payment Operations & GitOps</title>
+    <title>PayPulse | Payment Operations &amp; Telemetry</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
     <header class="header">
-        <div class="logo">
-            <span class="logo-icon">⚡</span>
-            <h1>PayPulse<span class="badge">POSTGRES & AI GITOPS</span></h1>
-        </div>
-        <div class="header-status">
-            <span class="status-indicator" id="api-status-dot"></span>
-            <span id="api-status-text">Connecting to Live Backend...</span>
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                </span>
+                <span class="logo-title">PayPulse</span>
+                <span class="badge">POSTGRES &amp; GITOPS</span>
+            </div>
+            <div class="header-status" role="status" aria-live="polite">
+                <span class="status-indicator" id="api-status-dot"></span>
+                <span id="api-status-text">Connecting to Live Backend...</span>
+            </div>
         </div>
     </header>
 
     <main class="container">
+        <section class="page-intro">
+            <p class="eyebrow">Operations Console</p>
+            <h1 class="page-title">Real-time payment settlement &amp; host telemetry.</h1>
+            <p class="page-lead">Simulate multi-currency charges with live ECB forex rates, rule-based fraud scoring, and PostgreSQL ledger persistence.</p>
+        </section>
+
         <!-- Live System Hardware Telemetry Grid -->
-        <section class="metrics-grid">
-            <div class="metric-card">
-                <h3>CPU Utilization</h3>
+        <section class="metrics-grid" aria-label="Host telemetry">
+            <article class="metric-card">
+                <div class="metric-top">
+                    <h3>CPU Utilization</h3>
+                    <span class="metric-chip">Host</span>
+                </div>
                 <div class="metric-value" id="metric-cpu">--%</div>
                 <div class="progress-bar"><div class="progress-fill" id="cpu-bar" style="width: 0%"></div></div>
-            </div>
-            <div class="metric-card">
-                <h3>RAM Usage (Host + PG)</h3>
+                <span class="subtext">Live compute load</span>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <h3>RAM Usage</h3>
+                    <span class="metric-chip">Host + PG</span>
+                </div>
                 <div class="metric-value" id="metric-ram">-- MB</div>
                 <div class="progress-bar"><div class="progress-fill" id="ram-bar" style="width: 0%"></div></div>
-            </div>
-            <div class="metric-card">
-                <h3>Disk Capacity</h3>
+                <span class="subtext">Active memory allocation</span>
+            </article>
+
+            <article class="metric-card">
+                <div class="metric-top">
+                    <h3>Disk Capacity</h3>
+                    <span class="metric-chip">Storage</span>
+                </div>
                 <div class="metric-value" id="metric-disk">--%</div>
                 <div class="progress-bar"><div class="progress-fill" id="disk-bar" style="width: 0%"></div></div>
-            </div>
-            <div class="metric-card">
-                <h3>Database Engine</h3>
+                <span class="subtext">Root volume utilization</span>
+            </article>
+
+            <article class="metric-card metric-card-accent">
+                <div class="metric-top">
+                    <h3>Database Engine</h3>
+                    <span class="metric-chip">ACID</span>
+                </div>
                 <div class="metric-value" id="metric-db">PostgreSQL 16</div>
+                <div class="metric-divider"></div>
                 <span class="subtext" id="metric-uptime">Port: 5432 (Localhost)</span>
-            </div>
+            </article>
         </section>
 
         <div class="layout-columns">
             <!-- Payment Simulator Card -->
             <section class="card payment-card">
-                <h2>💳 Process Transaction</h2>
-                <p class="subtitle">Real-time payment settlement with live Forex and AI Fraud Risk Scoring.</p>
-                
+                <div class="card-head">
+                    <h2>Process Transaction</h2>
+                    <p class="subtitle">Live ECB currency conversion to INR, 1.75% fee calculation, and instant risk scoring.</p>
+                </div>
+
                 <form id="payment-form">
                     <div class="form-group">
                         <label for="customer_email">Customer Email</label>
                         <input type="email" id="customer_email" required placeholder="client@company.com">
                     </div>
+
                     <div class="form-row">
                         <div class="form-group">
                             <label for="amount">Amount</label>
@@ -69,6 +107,7 @@
                             </select>
                         </div>
                     </div>
+
                     <div class="form-group">
                         <label for="payment_method">Payment Method</label>
                         <select id="payment_method">
@@ -77,22 +116,27 @@
                             <option value="net_banking">Net Banking Wire</option>
                         </select>
                     </div>
+
                     <button type="submit" id="btn-submit-payment" class="btn-primary">Execute Charge</button>
                 </form>
-                <div id="payment-alert" class="alert hidden"></div>
+                <div id="payment-alert" class="alert hidden" role="alert"></div>
             </section>
 
             <!-- 5-Persona RBAC & GitHub Authority Inspector -->
             <section class="card rbac-card">
-                <h2>👥 RBAC & Git Authority Matrix</h2>
-                <p class="subtitle">Live security boundaries active on this Ubuntu host and GitHub Org.</p>
-                <div class="persona-selector">
-                    <button class="btn-persona active" data-user="alex">alex-senior</button>
-                    <button class="btn-persona" data-user="sam">sam-junior</button>
-                    <button class="btn-persona" data-user="rachel">rachel-qa</button>
-                    <button class="btn-persona" data-user="david">david-intern</button>
-                    <button class="btn-persona" data-user="sysadmin">sysadmin</button>
+                <div class="card-head">
+                    <h2>RBAC &amp; Git Authority Matrix</h2>
+                    <p class="subtitle">Security boundaries across the Ubuntu host and GitHub organization.</p>
                 </div>
+
+                <div class="persona-selector" role="tablist" aria-label="Team personas">
+                    <button type="button" class="btn-persona active" data-user="alex">alex-senior</button>
+                    <button type="button" class="btn-persona" data-user="sam">sam-junior</button>
+                    <button type="button" class="btn-persona" data-user="rachel">rachel-qa</button>
+                    <button type="button" class="btn-persona" data-user="david">david-intern</button>
+                    <button type="button" class="btn-persona" data-user="sysadmin">sysadmin</button>
+                </div>
+
                 <div id="persona-details" class="persona-box"></div>
             </section>
         </div>
@@ -100,8 +144,19 @@
         <!-- Real-Time Transaction Ledger -->
         <section class="card ledger-card">
             <div class="ledger-header">
-                <h2>📊 Settled Transactions (PostgreSQL 16)</h2>
-                <button id="btn-refresh-ledger" class="btn-secondary">↻ Refresh Ledger</button>
+                <div>
+                    <h2>Settled Transactions</h2>
+                    <p class="subtitle ledger-subtitle">Latest records committed to PostgreSQL 16.</p>
+                </div>
+                <button type="button" id="btn-refresh-ledger" class="btn-secondary">
+                    <span class="refresh-icon" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"></polyline>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                        </svg>
+                    </span>
+                    Refresh Ledger
+                </button>
             </div>
             <div class="table-container">
                 <table class="data-table">
@@ -112,7 +167,7 @@
                             <th>Amount</th>
                             <th>Forex Rate</th>
                             <th>Settlement (INR)</th>
-                            <th>AI Risk Score</th>
+                            <th>Risk Score</th>
                             <th>Status</th>
                             <th>Timestamp</th>
                         </tr>
@@ -126,7 +181,7 @@
     </main>
 
     <footer class="footer">
-        <p>PayPulse™ Production Platform | Hosted on AWS EC2 Ubuntu 24.04 | Engine: PostgreSQL 16 | GitOps: GitHub Enterprise</p>
+        <p>PayPulse Production Platform · AWS EC2 Ubuntu 24.04 · PostgreSQL 16 · GitHub Actions GitOps</p>
     </footer>
 
     <script src="/app.js"></script>

@@ -37,6 +37,7 @@ logs/
 backups/
 *.tar.gz
 *.sql
+!db/schema.sql
 *.sha256
 
 # Operating System & IDE Metadata
