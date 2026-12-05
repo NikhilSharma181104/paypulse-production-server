@@ -37,4 +37,8 @@ sudo nginx -t && sudo systemctl reload nginx
 ```
 
 ## 5. GitHub Actions CI/CD
+![CI/CD Pipeline](images/cicd-pipeline.png)
+
 Add repository secrets `EC2_HOST` and `EC2_SSH_KEY` (with the matching public key in `/home/alex-senior/.ssh/authorized_keys`). On merge to `main`, `ci.yml` runs tests; if it passes, `cd.yml` deploys to EC2 via SSH.
+
+![GitHub Actions Green Runs](images/ci-cd-green.jpg)
