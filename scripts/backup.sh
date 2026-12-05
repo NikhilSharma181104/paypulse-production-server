@@ -15,7 +15,9 @@ TARGET_ARCHIVE="${BACKUP_DIR}/${ARCHIVE_NAME}"
 mkdir -p "$BACKUP_DIR"
 
 # Dynamically source database credentials from .env
+if [[ -f "/var/www/paypulse/configs/.env" ]]; then
     set -a
+    source "/var/www/paypulse/configs/.env"
     set +a
 fi
 DB_PWD="${DB_PASSWORD:?DB_PASSWORD must be set in .env}"
