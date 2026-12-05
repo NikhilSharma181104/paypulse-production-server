@@ -36,7 +36,7 @@ if [[ -f "$APP_DIR/configs/.env" ]]; then
     source "$APP_DIR/configs/.env"
     set +a
 fi
-DB_PWD="${DB_PASSWORD:-PayPulseDB_2026_Secure!}"
+DB_PWD="${DB_PASSWORD:?DB_PASSWORD must be set in .env}"
 DB_USER_VAL="${DB_USER:-paypulse_user}"
 DB_NAME_VAL="${DB_NAME:-paypulse_db}"
 

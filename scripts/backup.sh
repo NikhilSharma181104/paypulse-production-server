@@ -15,12 +15,10 @@ TARGET_ARCHIVE="${BACKUP_DIR}/${ARCHIVE_NAME}"
 mkdir -p "$BACKUP_DIR"
 
 # Dynamically source database credentials from .env
-if [[ -f "/var/www/paypulse/configs/.env" ]]; then
     set -a
-    source "/var/www/paypulse/configs/.env"
     set +a
 fi
-DB_PWD="${DB_PASSWORD:-PayPulseDB_2026_Secure!}"
+DB_PWD="${DB_PASSWORD:?DB_PASSWORD must be set in .env}"
 DB_USER_VAL="${DB_USER:-paypulse_user}"
 DB_NAME_VAL="${DB_NAME:-paypulse_db}"
 
@@ -40,7 +38,6 @@ touch /var/log/paypulse/app.log
 # Step 2: Create compressed tarball of SQL dump, configs, and application logs
 tar -czf "$TARGET_ARCHIVE" \
     -C "$BACKUP_DIR" "$(basename "$SQL_DUMP")" \
-    -C /var/www/paypulse configs/.env \
     -C /var/log/paypulse app.log
 
 # Clean up raw SQL dump file (it is now safely compressed inside the tarball)
