@@ -3,6 +3,8 @@
 Base URL (via Nginx): `http://<EC2_HOST>`  
 Interactive OpenAPI docs: `/api/docs`
 
+![Swagger API Docs](images/swagger.png)
+
 ---
 
 ## 1. Health Check

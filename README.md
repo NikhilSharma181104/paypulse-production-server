@@ -21,6 +21,8 @@ A FastAPI and PostgreSQL service that scores payment risk, converts currency to 
 - GitHub Actions for CI (`bash -n`, `flake8`, `pytest`), CI-gated EC2 deployment, and tagged releases
 
 ## Architecture
+![PayPulse Architecture](docs/images/architecture.png)
+
 ```mermaid
 flowchart TD
   U[Browser] --> N[Nginx :80]
@@ -76,6 +78,20 @@ PYTHONPATH=. pytest tests/ -v
 - [API Reference](docs/api.md)
 - [Deployment Guide](docs/deployment.md)
 - [Operations Runbook](docs/runbook.md)
+
+## Screenshots
+
+### Process Transaction & RBAC Matrix
+![Process Transaction and RBAC Matrix](docs/images/dashboard-charge.png)
+
+### Settled Transactions Ledger
+![Settled Transactions](docs/images/dashboard-ledger.png)
+
+### Swagger API Docs (`/api/docs`)
+![Swagger UI](docs/images/swagger.png)
+
+### GitHub Actions CI/CD
+![GitHub Actions Green Runs](docs/images/ci-cd-green.jpg)
 
 ## Limitations
 - Simulation only; no real money movement or card network integration
