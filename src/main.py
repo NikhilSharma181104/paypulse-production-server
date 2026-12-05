@@ -40,7 +40,8 @@ app = FastAPI(
     description="High-availability asynchronous payment gateway with live Forex and AI Fraud Risk Scoring.",
     version="2.0.1",
     docs_url="/api/docs",
-    redoc_url="/api/redoc"
+    redoc_url="/api/redoc",
+    openapi_url="/api/openapi.json"
 )
 
 # Enable Cross-Origin Resource Sharing (CORS) for web clients
