@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, EmailStr, Field
 from psycopg2.extras import RealDictCursor
 from src.database import get_db_connection, check_db_health
+from src.validators import validate_currency
 from src.services import fetch_live_fx_rate, evaluate_fraud_risk
 
 # Configure enterprise application log routing with resilient directory fallback
@@ -81,6 +82,7 @@ def health_check():
     return {
         "status": "healthy" if db_status == "connected" else "degraded",
         "service": "paypulse-backend",
+        "environment": os.getenv("ENVIRONMENT", "production"),
         "engine": "PostgreSQL 16",
         "uptime_seconds": uptime,
         "database": db_status,
@@ -91,6 +93,9 @@ def health_check():
 # Endpoint 2: Financial Charge Processing with AI Risk & Forex
 @app.post("/api/v1/payments/charge", response_model=PaymentResponse, status_code=status.HTTP_201_CREATED)
 def process_payment(payment: PaymentRequest):
+    if not validate_currency(payment.currency):
+        raise HTTPException(status_code=400, detail=f"Unsupported currency: {payment.currency}")
+
     # 1. Fetch live currency conversion rate
     fx_rate = fetch_live_fx_rate(payment.currency)
     amount_inr = round(payment.amount * fx_rate, 2)

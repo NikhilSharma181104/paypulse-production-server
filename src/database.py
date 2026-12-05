@@ -23,7 +23,7 @@ DB_HOST = os.getenv("DB_HOST", "127.0.0.1")
 DB_PORT = os.getenv("DB_PORT", "5432")
 DB_NAME = os.getenv("DB_NAME", "paypulse_db")
 DB_USER = os.getenv("DB_USER", "paypulse_user")
-DB_PASSWORD = os.getenv("DB_PASSWORD", "PayPulseDB_2026_Secure!")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 # Initialize Thread-Safe Connection Pool (Min: 2, Max: 10 connections)
 pg_pool = None
